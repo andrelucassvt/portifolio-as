@@ -87,6 +87,7 @@
 }
 
 .app-card {
+  position: relative;
   display: flex;
   flex-direction: column;
   min-width: 0;
@@ -120,6 +121,14 @@
 
 .app-card__title-row h3 { font-size: var(--fs-500); }
 
+/* O link do nome cobre o card inteiro e leva ao detalhe em apps.html; os links
+   de loja são posicionados para ficar acima dele e seguir clicáveis. */
+.app-card__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
 .app-card__title-row > span {
   font-size: var(--fs-200);
   color: var(--color-text-muted);
@@ -140,6 +149,7 @@
 }
 
 .store-links a {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: var(--space-050);
