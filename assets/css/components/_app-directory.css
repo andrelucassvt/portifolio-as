@@ -1,5 +1,5 @@
-/* Diretório de apps — serve a página apps.html: lista todos os apps e
-   exibe o detalhe de um app por vez, centralizado, na mesma página. */
+/* Diretório de apps — serve as páginas apps.html e jogos.html: lista os itens
+   e exibe o detalhe de um por vez, centralizado, na mesma página. */
 
 .app-directory__back {
   display: inline-flex;
@@ -214,10 +214,12 @@ body.app-detail-open .app-detail {
   body.app-detail-open .app-detail__footer { margin-top: var(--space-400); }
 }
 
-/* Botão "Ver todos os apps" no fim da seção Aplicativos da landing */
+/* Botões "Ver todos os apps" e "Ver jogos" no fim da seção Aplicativos da landing */
 .app-grid-footer {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
+  gap: var(--space-200);
   margin-top: var(--space-500);
 }
 

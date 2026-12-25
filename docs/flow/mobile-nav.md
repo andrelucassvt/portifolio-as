@@ -43,7 +43,7 @@ O usuário toca no botão toggle do header (`.site-header__toggle`). O JS altern
 
 | Camada | Arquivo | Responsabilidade |
 |--------|---------|------------------|
-| Apresentação (marcação) | `index.html`, `apps.html` | Toggle (`[data-nav-toggle]`), nav (`[data-nav]`), backdrop (`[data-nav-backdrop]`), header (`[data-header]`) — mesma marcação duplicada nas duas páginas |
+| Apresentação (marcação) | `index.html`, `apps.html`, `jogos.html` | Toggle (`[data-nav-toggle]`), nav (`[data-nav]`), backdrop (`[data-nav-backdrop]`), header (`[data-header]`) — mesma marcação duplicada nas três páginas |
 | Comportamento | `assets/js/main.js` | `initMobileNav()` — estado do menu e todos os listeners |
 | Estilo | `assets/css/components/_nav.css` | Aparência da nav e do estado `nav--open` |
 | Estilo | `assets/css/layout/_header.css` | Toggle, `site-header--menu-open`, trava de scroll via `body.nav-open` |

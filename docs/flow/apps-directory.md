@@ -1,24 +1,32 @@
 ---
 generated_at: 2026-08-08
-source_commit: 1826d89
+source_commit: cfea511
 source_state: dirty
-verified_at: 2026-10-17
+verified_at: 2026-12-25
 status: current
 related_plans: ["docs/plan/apps-directory-page.md"]
 ---
 
-# Flow: Diretório de Aplicativos (`apps.html`)
+# Flow: Diretório de Aplicativos e de Jogos (`apps.html`, `jogos.html`)
 
-> **Resumo:** Página independente que lista os 5 apps da AS Software e, ao clicar em um ou ao abrir com `#app-detail-<slug>` na URL, troca a lista por um painel de detalhe centralizado na própria página (ícone grande, descrição e botões de loja), sem overlay nem navegação de servidor.
+> **Resumo:** Páginas independentes que listam os 5 apps (`apps.html`) ou só os 2 jogos (`jogos.html`) da AS Software e, ao clicar em um ou ao abrir com `#app-detail-<slug>` na URL, trocam a lista por um painel de detalhe centralizado na própria página (ícone grande, descrição e botões de loja), sem overlay nem navegação de servidor.
 
 ## Visão Geral
 
-O usuário chega a `apps.html` pelo item "Aplicativos"/"Todos os apps" da nav (em `index.html` ou no próprio `apps.html`), pelo botão "Ver todos os apps" no fim da seção `#apps` da landing, ou por um link direto com hash de app (`apps.html#app-detail-<slug>`), útil para linkar um app específico já com os botões de loja visíveis. A página renderiza a lista dos 5 apps (`.app-list`) e, logo depois no DOM, os 5 painéis de detalhe (`.app-detail`) — todos presentes desde o carregamento, sem fetch nem template. `initAppDirectory()`, em `assets/js/main.js`, faz o guard `[data-app-directory]` e só ativa em `apps.html`; ao clicar num item da lista, ou já na inicialização se a URL carregar com um hash de detalhe válido, esconde a lista e ativa o `.app-detail` cujo `id` casa com o alvo, movendo o foco para o título do detalhe. O detalhe mostra dois links de loja (Google Play e App Store, abrindo em nova aba), um botão discreto que copia o link curto do app (`https://andresalvador.com/ir/<slug>/`) e um link "Voltar" que reexibe a lista e devolve o foco ao item que abriu o detalhe (ou não move foco nenhum, se o detalhe foi aberto direto pela URL); a tecla Escape faz o mesmo fechamento. Sem JavaScript, a classe `js` nunca é adicionada ao `<html>`, o CSS de estado (`.js .app-detail`, `.js .app-list.is-hidden`) nunca se aplica, e lista e detalhes ficam todos visíveis e navegáveis só por âncora.
+O usuário chega a `apps.html` pelo link "Todos os apps" do footer, pelo botão "Ver todos os apps" no fim da seção `#apps` da landing, ou por um link direto com hash de app (`apps.html#app-detail-<slug>`), útil para linkar um app específico já com os botões de loja visíveis. A página renderiza a lista dos 5 apps (`.app-list`) e, logo depois no DOM, os 5 painéis de detalhe (`.app-detail`) — todos presentes desde o carregamento, sem fetch nem template. `initAppDirectory()`, em `assets/js/main.js`, faz o guard `[data-app-directory]` e só ativa em `apps.html`; ao clicar num item da lista, ou já na inicialização se a URL carregar com um hash de detalhe válido, esconde a lista e ativa o `.app-detail` cujo `id` casa com o alvo, movendo o foco para o título do detalhe. O detalhe mostra dois links de loja (Google Play e App Store, abrindo em nova aba), um botão discreto que copia o link curto do app (`https://andresalvador.com/ir/<slug>/`) e um link "Voltar" que reexibe a lista e devolve o foco ao item que abriu o detalhe (ou não move foco nenhum, se o detalhe foi aberto direto pela URL); a tecla Escape faz o mesmo fechamento. Sem JavaScript, a classe `js` nunca é adicionada ao `<html>`, o CSS de estado (`.js .app-detail`, `.js .app-list.is-hidden`) nunca se aplica, e lista e detalhes ficam todos visíveis e navegáveis só por âncora.
+
+### Página de jogos (`jogos.html`)
+
+`jogos.html` é o mesmo diretório com outro conteúdo: lista só Arrow Army e ZigzaMow, com os mesmos `.app-list`, `.app-detail` e `initAppDirectory()`, sem JS nem CSS próprios. O usuário chega pelo botão "Ver jogos" (ao lado de "Ver todos os apps" em `.app-grid-footer` de `index.html`), pelo link "Jogos" do footer das três páginas ou por `jogos.html#app-detail-<slug>`. Os passos abaixo citam `apps.html`, mas valem para as duas páginas, com estas diferenças em `jogos.html`:
+
+- A seção é `#jogos` (não `#apps`) e mantém a classe `.apps-section`, da qual depende o CSS do modo de detalhe.
+- No header, "Jogos" (`aria-current="page"`) ocupa o lugar de "Todos os apps".
+- A linha abaixo do nome mostra o gênero (`app.arrow.genre`, `app.zigzamow.genre`) em vez da categoria "Jogo", que seria igual em todos os itens.
 
 ## Passo a Passo
 
-1. **[Entrada]** — `index.html` → `nav__list` e `.app-grid-footer`
-   O item de nav "Todos os apps" e o botão "Ver todos os apps" no fim de `.app-grid` linkam para `apps.html`; o footer da landing também tem um link "Todos os apps".
+1. **[Entrada]** — `index.html` → `.app-grid-footer` e `.site-footer__nav`
+   O botão "Ver todos os apps" no fim de `.app-grid` e o link "Todos os apps" do footer levam a `apps.html`; o botão "Ver jogos" e o link "Jogos" levam a `jogos.html`.
 2. **[Saída de volta à landing]** — `apps.html` → `.app-directory__back` e item de nav "Aplicativos"
    No topo do conteúdo de `apps.html`, `<a class="app-directory__back" href="index.html#apps">← Voltar para o site</a>` navega de volta à seção de apps da landing; o item de nav "Aplicativos" do header de `apps.html` também aponta para `index.html#apps` (é o único item do header que sai da página — os demais continuam apontando para outras seções de `index.html`, e "Todos os apps" aponta para o próprio `apps.html` por ser o item da página atual, com `aria-current="page"`).
 3. **[Carregamento]** — `apps.html`
@@ -56,7 +64,8 @@ O usuário chega a `apps.html` pelo item "Aplicativos"/"Todos os apps" da nav (e
 | Camada | Arquivo | Responsabilidade |
 |--------|---------|------------------|
 | Apresentação (marcação) | `apps.html` | Página independente: header/footer copiados de `index.html` com âncoras reapontadas, `.app-directory__back` no topo do conteúdo, `.app-list` com 5 itens e 5 `.app-detail` com botão de copiar link curto |
-| Entrada (marcação) | `index.html` | Item de nav "Todos os apps", botão `.app-grid-footer` e link de footer que levam a `apps.html` |
+| Apresentação (marcação) | `jogos.html` | Mesma estrutura de `apps.html`, com 2 itens e 2 `.app-detail` (Arrow Army e ZigzaMow) |
+| Entrada (marcação) | `index.html` | Botões de `.app-grid-footer` e links de footer que levam a `apps.html` e `jogos.html` |
 | Comportamento | `assets/js/main.js` | `initAppDirectory()` — abrir/fechar detalhe, foco e Escape; `initShortLinkCopy()` — copiar o link curto do app com feedback |
 | Estilo | `assets/css/components/_app-directory.css` | `.app-list`, `.app-list__item`, `.app-detail`, `.app-detail__footer`, `.app-detail__copy` e o wash (`--app-wash`) por app; estados `is-hidden`/`is-active` sob `.js` |
 
@@ -72,8 +81,10 @@ O usuário chega a `apps.html` pelo item "Aplicativos"/"Todos os apps" da nav (e
 
 ## Observações
 
-- Header e footer de `apps.html` são cópias físicas dos de `index.html` (sem templating); qualquer mudança estrutural neles precisa ser replicada manualmente nos dois arquivos, senão os dois ficam fora de sincronia.
+- Arrow Army aparece em `apps.html` e em `jogos.html`, com lista e detalhe duplicados; mudanças de texto, ícone ou URL de loja precisam ser feitas nas duas páginas e em `ir/arrow-army/`. ZigzaMow aparece só em `jogos.html`.
+- O header de `apps.html` não tem o item "Jogos": com 6 itens em pt-BR, a nav já deixa o botão "Vamos conversar" sem largura para uma linha só, e um 7º item o sobreporia.
+- Header e footer de `apps.html` e `jogos.html` são cópias físicas dos de `index.html` (sem templating); qualquer mudança estrutural neles precisa ser replicada manualmente nos três arquivos, senão ficam fora de sincronia.
 - Em `apps.html`, "Aplicativos" (nav) e `.app-directory__back` levam de volta a `index.html#apps`; "Todos os apps" (nav) aponta para o próprio `apps.html` com `aria-current="page"`, por ser o item da página atual — não há mais dois itens de nav auto-referenciados sem saída, como numa versão anterior desta página.
-- Os links curtos em `ir/<slug>/` reaproveitam o card `.app-detail` e têm um link "Ver detalhes no site" para `apps.html#app-detail-<slug>`; mudanças estruturais no card precisam ser replicadas nas cinco páginas (ver `docs/flow/store-redirect.md`).
+- Os links curtos em `ir/<slug>/` reaproveitam o card `.app-detail` e têm um link "Ver detalhes no site" para `apps.html#app-detail-<slug>` (ZigzaMow: `jogos.html#app-detail-zigzamow`); mudanças estruturais no card precisam ser replicadas nas seis páginas (ver `docs/flow/store-redirect.md`).
 - O botão de copiar usa URLs absolutas de `https://andresalvador.com`; mesmo abrindo `apps.html` pelo preview do GitHub Pages, o link copiado aponta para o domínio de produção.
-- O `<link>` de `_app-directory.css` em `index.html` e `apps.html` e o `<script>` de `main.js` em todas as páginas usam `?v=20261017` como cache-busting; ao alterar esses arquivos, atualizar a versão para o navegador não reutilizar a versão antiga.
+- O `<link>` de `_app-directory.css` e o `<script>` de `main.js` usam `?v=<data>` como cache-busting em todas as páginas; ao alterar esses arquivos, atualizar a versão para o navegador não reutilizar a versão antiga.

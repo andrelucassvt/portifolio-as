@@ -36,7 +36,7 @@ Ao carregar a página, `initHeader()` registra um listener de scroll que compara
 
 | Camada | Arquivo | Responsabilidade |
 |--------|---------|------------------|
-| Apresentação (marcação) | `index.html`, `apps.html` | `<header class="site-header" data-header>` — mesma marcação duplicada nas duas páginas |
+| Apresentação (marcação) | `index.html`, `apps.html`, `jogos.html` | `<header class="site-header" data-header>` — mesma marcação duplicada nas três páginas |
 | Comportamento | `assets/js/main.js` | `initHeader()` — limiar de scroll e alternância da classe |
 | Estilo | `assets/css/layout/_header.css` | Estilo do header e do estado `is-scrolled` |
 

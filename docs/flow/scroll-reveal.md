@@ -42,7 +42,7 @@ O `index.html` marca blocos animáveis com o atributo `data-reveal` (conteúdo d
 
 | Camada | Arquivo | Responsabilidade |
 |--------|---------|------------------|
-| Apresentação (marcação) | `index.html`, `apps.html` | Atributos `data-reveal` nos blocos e script inline que adiciona a classe `js` — mesmo mecanismo duplicado nas duas páginas |
+| Apresentação (marcação) | `index.html`, `apps.html`, `jogos.html` | Atributos `data-reveal` nos blocos e script inline que adiciona a classe `js` — mesmo mecanismo duplicado nas três páginas |
 | Comportamento | `assets/js/main.js` | `initReveal()` — observer, limiares e fallbacks |
 | Estilo | `assets/css/utilities/_utilities.css` | Estados inicial/escondido e `is-visible` com a transição |
 
